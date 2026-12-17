@@ -1,0 +1,20 @@
+{
+  "name": "pebble-turn-timer",
+  "author": "Ben Mendis",
+  "version": "1.0.0",
+  "keywords": ["pebble-app"],
+  "private": true,
+  "dependencies": {},
+  "pebble": {
+    "displayName": "Turn Timer",
+    "uuid": "f088d552-0f65-4944-a761-529d351cbc71",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": ["aplite", "basalt", "chalk", "diorite", "emery", "flint", "gabbro"],
+    "watchapp": { "watchface": false },
+    "resources": { "media": [
+      { "file": "images/icon_80x80.png", "name": "IMAGE_ICON_80", "type": "png" },
+      { "file": "images/icon_144x144.png", "name": "IMAGE_ICON_144", "type": "png" }
+    ] }
+  }
+}

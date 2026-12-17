@@ -22,8 +22,9 @@ Language: **C** (Alloy does not support aplite/diorite/flint/basalt).
 
 ## 2. Buttons and states
 
-5. **UP** = end the turn of the player assigned to UP; **DOWN** = end the turn of the
-   player assigned to DOWN (assignments per req 23). On every actual switch/start: the
+5. **UP** = hand the turn to the player assigned to UP (ending the other player's
+   turn); **DOWN** = hand the turn to the player assigned to DOWN (assignments per
+   req 23). On every actual switch/start: the
    active player changes and the watch vibrates once (`vibes_short_pulse`).
 6. **SELECT** (tap) = pause/resume only. Pausing folds the current elapsed into the
    active total; resuming re-anchors `s_turn_start`. SELECT tap does nothing while idle.
