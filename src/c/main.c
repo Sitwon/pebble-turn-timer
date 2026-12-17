@@ -226,7 +226,12 @@ static void draw_proc(Layer *layer, GContext *ctx) {
     seam = "PAUSED";
   }
   if (seam) {
-    GRect band = GRect(0, (int16_t)(half - 16), w, 32);
+    // Size the band to the measured text so multi-line prompts aren't clipped
+    GRect probe = GRect(0, (int16_t)(half - 16), w, 32);
+    GSize content = graphics_text_layout_get_content_size(
+        seam, s_font_seam, probe, GTextOverflowModeWordWrap, GTextAlignmentCenter);
+    int16_t band_h = (int16_t)(content.h + 4);
+    GRect band = GRect(0, (int16_t)(half - band_h / 2), w, band_h);
     graphics_context_set_fill_color(ctx, GColorWhite);
     graphics_fill_rect(ctx, band, 0, GCornerNone);
     graphics_context_set_text_color(ctx, GColorBlack);
