@@ -30,7 +30,7 @@ confirming a reset.
 
 | Press | Effect |
 |---|---|
-| UP / DOWN (idle) | Start the clock assigned to that button (default reversed: UP starts top, DOWN starts bottom) |
+| UP / DOWN (idle) | Start the clock assigned to that button (default reversed: UP starts top, DOWN starts bottom). The idle screen shows the current assignment |
 | UP / DOWN (running) | End the assigned player's turn → other clock runs; the watch vibrates |
 | SELECT tap | Pause / resume |
 | SELECT hold (idle only) | Flip the button mapping (reversed ↔ classic); persisted |

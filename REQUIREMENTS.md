@@ -111,9 +111,11 @@ Language: **C** (Alloy does not support aplite/diorite/flint/basalt).
     mapping, writes the flag to persist, and vibrates once to confirm. Only available on
     idle — mid-session the hold does nothing (reset and mapping changes never happen by
     accident during play).
-25. **Discoverability**: the idle seam hint is "UP or DOWN to start · hold SELECT to
-    flip buttons". This is the only place the setting is advertised (minimalist screens
-    stay clean once running).
+25. **Discoverability**: the idle seam shows the *effective* button assignment, three
+    lines ("UP: top clock / DOWN: bottom clock / hold SELECT: flip"), with the first
+    two lines swapping per the current mapping (req 23) — self-verifying on flip and
+    correct on relaunch from the persisted flag. This is the only place the setting is
+    advertised (minimalist screens stay clean once running).
 26. **Generalized no-op rule**: pressing the button assigned to the currently running
     player does nothing. From idle, pressing UP/DOWN starts the player that button is
     assigned to.
@@ -123,8 +125,9 @@ Language: **C** (Alloy does not support aplite/diorite/flint/basalt).
 27. **Reset-confirm overlay is ephemeral** — never persisted. Exit/reboot while the
     prompt is showing resumes the underlying running/paused session directly, with no
     prompt on relaunch.
-28. **Idle hint shows no mapping state** — the idle seam text is mapping-agnostic;
-    current mapping is discoverable via the flip's vibration and first press.
+28. **Idle hint shows the effective mapping, not the mode name** — the seam states
+    which clock each button starts (req 25); the "reversed"/"classic" labels are
+    internal and never shown.
 
 ## 7. Vibration
 

@@ -218,10 +218,14 @@ static void draw_proc(Layer *layer, GContext *ctx) {
   draw_clock(ctx, bot_buf, GRect(0, half, w, (int16_t)(h - half)), s_active == BOTTOM);
 
   const char *seam = NULL;
+  char seam_buf[80];
   if (s_reset_confirm) {
     seam = "BACK: reset\nSELECT: cancel";
   } else if (is_idle()) {
-    seam = "UP or DOWN: start\nhold SELECT: flip";
+    // Show the effective button assignment; lines swap with the mapping flag
+    snprintf(seam_buf, sizeof(seam_buf), "UP: %s clock\nDOWN: %s clock\nhold SELECT: flip",
+             s_up_top ? "top" : "bottom", s_up_top ? "bottom" : "top");
+    seam = seam_buf;
   } else if (!s_running) {
     seam = "PAUSED";
   }
